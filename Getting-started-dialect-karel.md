@@ -1,6 +1,6 @@
 ## Minimum requirements
 Minimum requirements for your PHP installation are as follows:
-> PHP >= 7
+> PHP >= 7.3
 
 # Introduction #
 
@@ -101,7 +101,7 @@ php artisan key:generate
 CREATE DATABASE dialect-karel;
 
 CREATE USER 'dialect-karel'@'localhost' IDENTIFIED BY 'some password';
-GRANT ALL ON dialect-karel.* TO dialect-karel@'localhost';
+GRANT ALL ON `dialect-karel`.* TO 'dialect-karel'@'localhost';
 FLUSH PRIVILEGES;
 ```
 
