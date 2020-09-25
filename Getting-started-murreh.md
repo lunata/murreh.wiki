@@ -15,13 +15,13 @@ Read [How To easy install Apache 2.4 and PHP 7 on Windows](http://www.awesomepro
 
 Apache http.conf should be:
 ```
-DocumentRoot "E:/all/projects/git/dialect-karel"
-<Directory "E:/all/projects/git/dialect-karel">
+DocumentRoot "E:/all/projects/git/murreh"
+<Directory "E:/all/projects/git/murreh">
 ...
 </Directory>
 
 <VirtualHost *:80>
-   DocumentRoot  E:/all/projects/git/dialect-karel/public
+   DocumentRoot  E:/all/projects/git/murreh/public
 </VirtualHost>
 ```
 
@@ -32,7 +32,7 @@ composer self-update
 
 
 ## Ubuntu ##
-git clone dialect-karel project.
+git clone murreh project.
 
 ```
 composer install
@@ -48,7 +48,7 @@ Download the Laravel installer using Composer:
 composer global require "laravel/installer"
 ```
 
-### Variant 1. dialect-karel project
+### Variant 1. murreh project
 
 ```
 composer install
@@ -59,25 +59,25 @@ php artisan migrate
 
 Create an empty project:
 ```
-laravel new dialect-karel
+laravel new murreh
 ```
 
 
 ## GitHub
 
-Clone the git repository to the created 'dialect-karel-git' folder:
+Clone the git repository to the created 'murreh-git' folder:
 ```
-$ git clone https://github.com/componavt/dialect-karel.git dialect-karel-git
-```
-
-Copy all files from Git to the new dialect-karel folder:
-```
-$ cp -a dialect-karel-git/. dialect-karel/
+$ git clone https://github.com/componavt/murreh.git murreh-git
 ```
 
-Remove the folder `dialect-karel-git`:
+Copy all files from Git to the new murreh folder:
 ```
-rm -rf dialect-karel-git
+$ cp -a murreh-git/. murreh/
+```
+
+Remove the folder `murreh-git`:
+```
+rm -rf murreh-git
 ```
 
 
@@ -98,10 +98,10 @@ php artisan key:generate
 
 # MySQL #
 ```
-CREATE DATABASE dialect-karel;
+CREATE DATABASE murreh;
 
-CREATE USER 'dialect-karel'@'localhost' IDENTIFIED BY 'some password';
-GRANT ALL ON `dialect-karel`.* TO 'dialect-karel'@'localhost';
+CREATE USER 'murreh'@'localhost' IDENTIFIED BY 'some password';
+GRANT ALL ON `murreh`.* TO 'murreh'@'localhost';
 FLUSH PRIVILEGES;
 ```
 
@@ -110,6 +110,6 @@ Renamed the .env.example file to .env
 
 Type passwords in the .env file: 
 ```
-DB_DATABASE=dialect-karel
-DB_USERNAME=dialect-karel
+DB_DATABASE=murreh
+DB_USERNAME=murreh
 DB_PASSWORD=secret
