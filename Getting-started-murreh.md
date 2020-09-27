@@ -41,7 +41,7 @@ php artisan migrate REM: optional
 
 ## Install Laravel
 
-See Laravel [installation](https://laravel.com/docs/5.4#installation).
+See Laravel [installation](https://laravel.com/docs/8.x).
 
 Download the Laravel installer using Composer:
 ```
