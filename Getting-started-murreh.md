@@ -4,70 +4,41 @@ Minimum requirements for your PHP installation are as follows:
 
 # Introduction #
 
-Let's setup LAMP and laravel. 
-
 Enable mod_rewrite for Apache 2.4 (read [How to enable mod_rewrite for Apache 2.2](http://stackoverflow.com/questions/869092/how-to-enable-mod-rewrite-for-apache-2-4), [Enabling mod_rewrite on Windows Apache for URL rewriting](https://webdevdoor.com/php/mod_rewrite-windows-apache-url-rewriting).
 
-## Windows ##
-Read [How To easy install Apache 2.4 and PHP 7 on Windows](http://www.awesomeprojects.xyz/2016/05/how-to-manually-install-apache-24-and.html).
-
-[Installing Apache 2.4 and PHP 7 for Development on Windows](https://danielarancibia.wordpress.com/2015/09/27/installing-apache-2-4-and-php-7-for-development-on-windows/).
+## Website setup ##
+Create directory /www/murreh/public
 
 Apache http.conf should be:
 ```
-DocumentRoot "E:/all/projects/git/murreh"
-<Directory "E:/all/projects/git/murreh">
-...
-</Directory>
-
 <VirtualHost *:80>
-   DocumentRoot  E:/all/projects/git/murreh/public
+...
+DocumentRoot /www/murreh/public
+ServerName murreh.local
+...
+CharsetDefault UTF-8
+CharsetSourceEnc UTF-8
+<Directory /www/murreh/public>
+        AllowOverride all
+        Options Indexes Includes FollowSymLinks MultiViews
+        Require all granted
+        php_admin_value open_basedir /www/murreh/:/var/tmp/
+</Directory>
 </VirtualHost>
 ```
-
-Update Composer:
+# MySQL #
 ```
-composer self-update
+CREATE DATABASE murreh;
+
+CREATE USER 'murreh'@'localhost' IDENTIFIED BY 'secret';
+GRANT ALL ON `murreh`.* TO 'murreh'@'localhost';
+FLUSH PRIVILEGES;
 ```
-
-
-## Ubuntu ##
-git clone murreh project.
-
-```
-composer install
-php artisan migrate REM: optional
-```
-
-## Install Laravel
-
-See Laravel [installation](https://laravel.com/docs/8.x).
-
-Download the Laravel installer using Composer:
-```
-composer global require "laravel/installer"
-```
-
-### Variant 1. murreh project
-
-```
-composer install
-php artisan migrate
-```
-
-### Variant 2. Create new project 
-
-Create an empty project:
-```
-laravel new murreh
-```
-
-
 ## GitHub
 
 Clone the git repository to the created 'murreh-git' folder:
 ```
-$ git clone https://github.com/componavt/murreh.git murreh-git
+$ git clone https://github.com/lunata/murreh.git murreh-git
 ```
 
 Copy all files from Git to the new murreh folder:
@@ -80,6 +51,20 @@ Remove the folder `murreh-git`:
 rm -rf murreh-git
 ```
 
+Download dependencies:
+```
+composer update
+```
+## Environment variables
+Rename the .env.example file to .env
+
+Type passwords in the .env file: 
+```
+DB_DATABASE=murreh
+DB_USERNAME=murreh
+DB_PASSWORD=secret
+```
+Fill variables MAIL_*
 
 ## Laravel framework file permission
 
@@ -96,20 +81,7 @@ sudo chmod -R ug+rwx storage bootstrap/cache
 php artisan key:generate
 ```
 
-# MySQL #
+## DB migration
 ```
-CREATE DATABASE murreh;
-
-CREATE USER 'murreh'@'localhost' IDENTIFIED BY 'some password';
-GRANT ALL ON `murreh`.* TO 'murreh'@'localhost';
-FLUSH PRIVILEGES;
+php artisan migrate
 ```
-
-## .env
-Renamed the .env.example file to .env
-
-Type passwords in the .env file: 
-```
-DB_DATABASE=murreh
-DB_USERNAME=murreh
-DB_PASSWORD=secret
